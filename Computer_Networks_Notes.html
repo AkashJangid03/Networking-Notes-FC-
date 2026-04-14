@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks – Chapter-wise Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdf8f0;
+    --accent: #c0392b;
+    --accent2: #2980b9;
+    --highlight: #f39c12;
+    --muted: #6c6c80;
+    --border: #d4c9b0;
+    --code-bg: #f0ebe0;
+    --pyq: #e74c3c;
+    --table-head: #1a1a2e;
+    --table-row: #fdf8f0;
+    --table-alt: #f5efe3;
+    --chapter-colors: #c0392b, #2980b9, #27ae60, #8e44ad, #e67e22, #16a085, #d35400;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* HEADER */
+  .main-header {
+    background: var(--ink);
+    color: #fdf8f0;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 6px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  .main-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .main-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    position: relative;
+  }
+  .main-header p {
+    font-size: 1rem;
+    color: #aaa;
+    margin-top: 0.5rem;
+    position: relative;
+  }
+  .pyq-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(231,76,60,0.15);
+    border: 1px solid #e74c3c;
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #ff8a7a;
+    position: relative;
+  }
+  .pyq-star { color: #e74c3c; font-size: 1.1rem; }
+
+  /* NAVIGATION */
+  .toc {
+    background: var(--ink);
+    color: #fdf8f0;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--accent);
+  }
+  .toc a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #444;
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .toc a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* CHAPTER SECTIONS */
+  .chapter {
+    margin-bottom: 4rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  .chapter-header {
+    padding: 1.5rem 2rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ch1 .chapter-header { background: #c0392b; }
+  .ch2 .chapter-header { background: #2980b9; }
+  .ch3 .chapter-header { background: #27ae60; }
+  .ch4 .chapter-header { background: #8e44ad; }
+  .ch5 .chapter-header { background: #e67e22; }
+  .ch6 .chapter-header { background: #16a085; }
+  .ch7 .chapter-header { background: #d35400; }
+
+  .ch-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    opacity: 0.3;
+    line-height: 1;
+    min-width: 3rem;
+  }
+  .ch-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+  .ch-subtitle { font-size: 0.85rem; opacity: 0.8; margin-top: 0.2rem; }
+
+  .chapter-body { padding: 2rem; }
+
+  /* TOPIC SECTIONS */
+  .topic {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .topic:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .topic-title::before {
+    content: '▸';
+    font-size: 0.9rem;
+  }
+
+  /* PYQ BADGE */
+  .pyq-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #e74c3c;
+    color: white;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* SUBTOPIC */
+  .subtopic { margin: 1.2rem 0 0.5rem; }
+  .subtopic-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--muted);
+    border-left: 3px solid var(--border);
+    padding-left: 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p { margin-bottom: 0.8rem; }
+
+  /* LISTS */
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.8rem; }
+  li { margin-bottom: 0.4rem; }
+  li strong { color: var(--ink); }
+
+  /* DEFINITION BOX */
+  .def-box {
+    background: #f0ebe0;
+    border-left: 4px solid var(--accent);
+    padding: 0.9rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-style: italic;
+  }
+  .def-box strong { font-style: normal; color: var(--accent); display: block; margin-bottom: 0.3rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* INFO BOX */
+  .info-box {
+    background: #eaf4fb;
+    border-left: 4px solid var(--accent2);
+    padding: 0.9rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+  }
+  .info-box strong { color: var(--accent2); display: block; margin-bottom: 0.3rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-style: normal; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: #fef9e7;
+    border: 1px solid #f39c12;
+    border-left: 4px solid #f39c12;
+    padding: 0.9rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-size: 0.93rem;
+  }
+
+  /* DIAGRAM / VISUAL */
+  .diagram {
+    background: #f8f5ef;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  thead tr { background: var(--table-head); color: white; }
+  thead th {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  tbody tr { background: var(--table-row); }
+  tbody tr:nth-child(even) { background: var(--table-alt); }
+  tbody td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:hover { background: #ece6d8; }
+
+  /* FORMULA */
+  .formula {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #f8f5ef;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin: 0.2rem 0;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #1a1a2e;
+    color: #a8d8a8;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 1rem 0;
+    white-space: pre;
+  }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    text-align: center;
+    margin: 2.5rem 0 2rem;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    position: relative;
+    background: var(--paper);
+    padding: 0 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ADVAN/DISADVAN LIST */
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .pros { background: #eafaf1; border-left: 3px solid #27ae60; padding: 0.8rem 1rem; border-radius: 0 4px 4px 0; }
+  .cons { background: #fdedec; border-left: 3px solid #e74c3c; padding: 0.8rem 1rem; border-radius: 0 4px 4px 0; }
+  .pros h5, .cons h5 { font-size: 0.85rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pros h5 { color: #27ae60; }
+  .cons h5 { color: #e74c3c; }
+  .pros ul, .cons ul { padding-left: 1.2rem; margin: 0; }
+  .pros li, .cons li { font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .main-header h1 { font-size: 1.9rem; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .chapter-body { padding: 1.2rem; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="main-header">
+  <h1>Computer Networks</h1>
+  <p>Chapter-wise Exam Notes · Dr. Arati Nimgaonkar · Fergusson College, Pune</p>
+  <div class="pyq-legend"><span class="pyq-star">★</span> PYQ = Topic appeared in Previous Year Question Paper</div>
+</div>
+
+<nav class="toc">
+  <a href="#ch1">Ch 1 · Fundamentals</a>
+  <a href="#ch2">Ch 2 · Physical Layer</a>
+  <a href="#ch3">Ch 3 · Data Link Layer</a>
+  <a href="#ch4">Ch 4 · MAC Layer</a>
+  <a href="#ch5">Ch 5 · Network Layer</a>
+  <a href="#ch6">Ch 6 · Transport Layer</a>
+  <a href="#ch7">Ch 7 · Application Layer</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 1 – FUNDAMENTALS OF NETWORKING
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch1" id="ch1">
+  <div class="chapter-header">
+    <div class="ch-num">1</div>
+    <div>
+      <div class="ch-title">Fundamentals of Networking</div>
+      <div class="ch-subtitle">Communication, Data Flow, Network Types, Topologies, OSI & TCP/IP</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 1.1 Data Communication -->
+    <div class="topic">
+      <div class="topic-title">1.1 Data Communication <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Data Communication is the exchange of data between two devices via some form of transmission medium (wired cable, infrared, etc.). The raw information being communicated is called <em>Data</em>.
+      </div>
+      <p>Effective data communication depends on <strong>3 fundamental characteristics</strong>:</p>
+      <ul>
+        <li><strong>Delivery:</strong> Data must be delivered to the correct destination.</li>
+        <li><strong>Accuracy:</strong> Data must be delivered without corruption or errors.</li>
+        <li><strong>Timeliness:</strong> Data must arrive on time (especially critical for real-time applications like audio/video).</li>
+      </ul>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Five Components of a Data Communication System</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Description</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Message</strong></td><td>The information to be communicated</td><td>Text, numbers, images, audio, video</td></tr>
+              <tr><td><strong>Sender</strong></td><td>Device that sends the data message</td><td>Computer, telephone handset, cell phone</td></tr>
+              <tr><td><strong>Receiver</strong></td><td>Device that receives the data message</td><td>Computer, TV, telephone handset</td></tr>
+              <tr><td><strong>Transmission Medium</strong></td><td>Physical path by which message travels</td><td>Twisted-pair wire, coaxial cable, fiber optic, radio waves</td></tr>
+              <tr><td><strong>Protocol</strong></td><td>Set of rules governing data communication; agreement between communicating devices</td><td>TCP/IP, HTTP, FTP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.2 Data Flow / Transmission Modes -->
+    <div class="topic">
+      <div class="topic-title">1.2 Data Flow – Transmission & Direction <span class="pyq-badge">★ PYQ</span></div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Types of Transmission</div>
+        <ul>
+          <li><strong>Serial Transmission:</strong> Data is transmitted one bit at a time on a single channel. Slower data movement but cheaper and used for long distances. Example: USB.</li>
+          <li><strong>Parallel Transmission:</strong> Multiple bits are sent simultaneously, each on its own wire. Faster but expensive; used for short distances. Example: Printer cable.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Direction of Data Flow (Communication Modes)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Direction</th><th>Path</th><th>Collisions</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Simplex</strong></td><td>One-way only</td><td>Single path</td><td>None</td><td>Keyboard → Monitor, TV broadcast</td></tr>
+              <tr><td><strong>Half Duplex</strong></td><td>Both directions, but one at a time</td><td>Single path</td><td>Possible</td><td>Walkie-talkie, Bus topology</td></tr>
+              <tr><td><strong>Full Duplex</strong></td><td>Both directions simultaneously</td><td>Two separate paths</td><td>None</td><td>Telephone, Star topology</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="diagram">Simplex:     [A] ──────────────────► [B]
+
+Half Duplex: [A] ◄── one at a time ──► [B]
+
+Full Duplex: [A] ──────────────────► [B]
+             [A] ◄────────────────── [B]</div>
+    </div>
+
+    <!-- 1.3 Network -->
+    <div class="topic">
+      <div class="topic-title">1.3 Computer Network & Line Configuration</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        A <em>Computer Network</em> is a set of devices (nodes) connected by communication links. A node can be any device capable of sending or receiving data.
+      </div>
+      <p><strong>Network Criteria:</strong></p>
+      <ul>
+        <li><strong>Performance:</strong> Measured by transit time and response time. Affected by number of users, medium type, hardware/software.</li>
+        <li><strong>Reliability:</strong> Measured by frequency of failure and recovery time.</li>
+        <li><strong>Security:</strong> Protection from unauthorized access, viruses, and worms.</li>
+      </ul>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Line Configuration (Physical Structure)</div>
+        <ul>
+          <li><strong>Point-to-Point:</strong> Dedicated link between exactly two devices. Example: Remote control.</li>
+          <li><strong>Multipoint (Multidrop):</strong> More than two devices share a single link. Example: Bluetooth, conference call.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 1.4 Network Topologies -->
+    <div class="topic">
+      <div class="topic-title">1.4 Network Topologies <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Topology is the physical or logical arrangement of devices in a network — the geometric representation of relationships between all links and linking devices.
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Mesh Topology</div>
+        <div class="diagram">Every node connects to every other node.
+
+   [A]───[B]
+    │ ╲ ╱ │
+    │  ╳  │
+    │ ╱ ╲ │
+   [C]───[D]
+
+Links needed: n(n-1)/2  for duplex mode
+I/O ports per device: n-1</div>
+        <div class="pros-cons">
+          <div class="pros"><h5>Advantages</h5><ul><li>Dedicated links – no traffic problems</li><li>Privacy and security</li><li>Easy fault identification and isolation</li></ul></div>
+          <div class="cons"><h5>Disadvantages</h5><ul><li>Requires large amount of cabling</li><li>Installation and reconnection is difficult</li><li>Expensive</li></ul></div>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Star Topology</div>
+        <div class="diagram">All devices connect to a central HUB/Switch.
+
+   [A]  [B]  [C]
+    │    │    │
+    └────┼────┘
+        HUB
+    ┌────┼────┐
+    │    │    │
+   [D]  [E]  [F]</div>
+        <div class="pros-cons">
+          <div class="pros"><h5>Advantages</h5><ul><li>Less expensive than mesh</li><li>Robustness – one link failure doesn't affect others</li></ul></div>
+          <div class="cons"><h5>Disadvantages</h5><ul><li>More cabling than ring/bus</li><li>Hub failure brings down entire network</li></ul></div>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Bus Topology</div>
+        <div class="diagram">[Terminator]──[A]──[B]──[C]──[D]──[Terminator]
+                   Backbone Cable (shared)</div>
+        <div class="pros-cons">
+          <div class="pros"><h5>Advantages</h5><ul><li>Easy to install</li><li>Less cabling required</li></ul></div>
+          <div class="cons"><h5>Disadvantages</h5><ul><li>Difficult reconnection and fault isolation</li><li>Break in bus cable stops all transmission</li></ul></div>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Ring Topology</div>
+        <div class="diagram">Signal flows in ONE direction only.
+
+   [A]──►──[B]
+    │           │
+    ▲           ▼
+   [D]──◄──[C]</div>
+        <div class="pros-cons">
+          <div class="pros"><h5>Advantages</h5><ul><li>Easy to install and reconfigure</li><li>Offers high bandwidth</li></ul></div>
+          <div class="cons"><h5>Disadvantages</h5><ul><li>Limited ring length and number of devices</li><li>A break in ring disables the entire network</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.5 Categories of Network -->
+    <div class="topic">
+      <div class="topic-title">1.5 Categories of Network (by Size)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Full Name</th><th>Range</th><th>Speed</th><th>Technology</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>1–100 m</td><td>Very High</td><td>Bluetooth, IrDA, Zigbee</td><td>Smartwatch ↔ Phone</td></tr>
+            <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Up to 2 km</td><td>10–100 Mbps+</td><td>Ethernet, Wi-Fi</td><td>Home, school, office</td></tr>
+            <tr><td><strong>CAN</strong></td><td>Campus Area Network</td><td>1–5 km</td><td>Very High</td><td>Ethernet</td><td>College campus</td></tr>
+            <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>5–50 km</td><td>Average</td><td>Cable TV, DSL</td><td>City-wide network, Cable TV</td></tr>
+            <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Above 50 km</td><td>Lower</td><td>Leased Line, Dial-up</td><td>Internet, country-wide</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 1.6 OSI Model -->
+    <div class="topic">
+      <div class="topic-title">1.6 OSI Model & TCP/IP Protocol Stack</div>
+      <div class="diagram">OSI Model (7 Layers)          TCP/IP Model (4 Layers)
+┌───────────────────┐         ┌─────────────────────┐
+│  7. Application   │         │                     │
+│  6. Presentation  │◄───────►│  Application Layer  │
+│  5. Session       │         │                     │
+├───────────────────┤         ├─────────────────────┤
+│  4. Transport     │◄───────►│  Transport Layer    │
+├───────────────────┤         ├─────────────────────┤
+│  3. Network       │◄───────►│  Internet Layer     │
+├───────────────────┤         ├─────────────────────┤
+│  2. Data Link     │◄───────►│  Network Access     │
+│  1. Physical      │         │  Layer              │
+└───────────────────┘         └─────────────────────┘</div>
+      <p>Each layer adds its own header (encapsulation) when sending data, and strips it when receiving (decapsulation).</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 2 – PHYSICAL LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch2" id="ch2">
+  <div class="chapter-header">
+    <div class="ch-num">2</div>
+    <div>
+      <div class="ch-title">Physical Layer</div>
+      <div class="ch-subtitle">Transmission Media, Signals, Multiplexing, Switching</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="topic">
+      <div class="topic-title">2.1 Physical Layer – Introduction</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        The Physical Layer is Layer 1 of the OSI model. Its primary functions are to convert the logical 1s and 0s from Layer 2 into electrical/optical signals, and to transmit those signals over a communication channel.
+      </div>
+    </div>
+
+    <!-- 2.2 Transmission Media -->
+    <div class="topic">
+      <div class="topic-title">2.2 Transmission Media</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3"><strong>Guided (Wired)</strong><br>Data sent via wire or optical cable</td><td>Twisted Pair</td><td>Two insulated copper wires twisted together. Reduces electromagnetic interference. Used in telephone and LAN. (UTP / STP)</td></tr>
+            <tr><td>Coaxial Cable</td><td>Central conductor surrounded by insulation and metallic shield. Higher bandwidth than twisted pair. Used in cable TV.</td></tr>
+            <tr><td>Fiber Optic</td><td>Transmits data as light pulses through glass/plastic. Very high speed, immune to interference, long distance.</td></tr>
+            <tr><td rowspan="2"><strong>Unguided (Wireless)</strong><br>Data sent through air</td><td>Radio Waves</td><td>Omnidirectional, used in WiFi, Bluetooth. Can penetrate walls.</td></tr>
+            <tr><td>Microwave / Infrared</td><td>Line-of-sight transmission. Microwave: long-range; Infrared: short-range (TV remotes).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2.3 Bandwidth -->
+    <div class="topic">
+      <div class="topic-title">2.3 Bandwidth</div>
+      <ul>
+        <li><strong>Analog Bandwidth:</strong> The capacity of the medium to carry signals, measured in <strong>Hertz (Hz)</strong> or cycles/sec.</li>
+        <li><strong>Digital Bandwidth:</strong> The amount of data that can be sent over a medium, measured in <strong>bits per second (bps)</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- 2.4 Signals -->
+    <div class="topic">
+      <div class="topic-title">2.4 Signals – Analog vs Digital</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Analog Signal</th><th>Digital Signal</th></tr></thead>
+          <tbody>
+            <tr><td>Nature</td><td>Continuous function of time (sine wave)</td><td>Discrete function of time (square wave)</td></tr>
+            <tr><td>Values</td><td>Infinite values in a range</td><td>Only 0 or 1 (binary)</td></tr>
+            <tr><td>Example</td><td>Human voice, radio waves</td><td>Computer data, stored memory</td></tr>
+            <tr><td>Noise sensitivity</td><td>High (noise distorts signal)</td><td>Low (easy to regenerate)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Modulation</div>
+        <p>Modulating a sine wave carrier to convey data. The sender changes the nature of the signal in a way the receiver can recognize (similar to AM/FM radio).</p>
+        <ul>
+          <li><strong>AM (Amplitude Modulation):</strong> Digital signal → Analog signal by changing amplitude.</li>
+          <li><strong>FM (Frequency Modulation):</strong> Analog signal → Digital signal by changing frequency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2.5 Line Coding -->
+    <div class="topic">
+      <div class="topic-title">2.5 Line Coding</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Line coding is the process of converting digital data to digital signals. At the sender, digital data are encoded into a digital signal; at the receiver, the digital data are recreated by decoding the signal.
+      </div>
+      <p>Common Line Coding Schemes:</p>
+      <ul>
+        <li><strong>Unipolar – NRZ (Non-Return to Zero):</strong> 1 = positive voltage, 0 = zero voltage.</li>
+        <li><strong>Polar – NRZ:</strong> 1 = positive voltage, 0 = negative voltage.</li>
+        <li><strong>RZ (Return to Zero):</strong> Signal returns to zero between each bit.</li>
+        <li><strong>Biphase – Manchester Encoding:</strong> Each bit has a mid-bit transition; 1 = low→high, 0 = high→low. Used in Ethernet (IEEE 802.3).</li>
+        <li><strong>Differential Manchester:</strong> Always has mid-bit transition; presence/absence of transition at bit start determines bit value.</li>
+      </ul>
+    </div>
+
+    <!-- 2.6 Transmission Modes -->
+    <div class="topic">
+      <div class="topic-title">2.6 Transmission Modes – Serial Communication</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mode</th><th>Description</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Asynchronous</strong></td><td>Data sent one byte at a time with start/stop bits around each byte. No clock synchronization needed.</td><td>Start bit (0) added at beginning; Stop bit (1) at end. Independent byte handling.</td></tr>
+            <tr><td><strong>Synchronous</strong></td><td>Bit stream combined into longer frames without gaps. Receiver separates the stream into bytes.</td><td>Faster – no extra bits per byte. Sender and receiver must be clock-synchronized.</td></tr>
+            <tr><td><strong>Isochronous</strong></td><td>Data arrives at a fixed rate with guaranteed timing. Used in real-time A/V.</td><td>Fixed gap between successive data items. No uneven delays allowed (e.g., TV at 30 fps).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2.7 Multiplexing -->
+    <div class="topic">
+      <div class="topic-title">2.7 Multiplexing</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Multiplexing is a set of techniques that allows simultaneous transmission of multiple signals across a single data link. Used when the bandwidth of a link is greater than the bandwidth needed by individual devices.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Full Name</th><th>How it Works</th><th>Used For</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FDM</strong></td><td>Frequency Division Multiplexing</td><td>Each device uses a different carrier frequency. Signals are combined into a composite signal. Analog technique.</td><td>Cable TV, radio broadcasting</td></tr>
+            <tr><td><strong>TDM</strong></td><td>Time Division Multiplexing</td><td>Each device is given a specific time slot to transmit. Digital technique.</td><td>Telephone networks, DSL</td></tr>
+            <tr><td><strong>WDM</strong></td><td>Wavelength Division Multiplexing</td><td>Same as FDM but for optical (fiber) signals — each signal uses a different wavelength of light.</td><td>Fiber optic networks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="diagram">FDM: Single link carries multiple frequency bands simultaneously
+        ┌──────────────────────────────────┐
+Link ──►│ Ch1(f1) | Ch2(f2) | Ch3(f3) ... │──► Demux
+        └──────────────────────────────────┘
+
+TDM: Time slots allocated to each channel
+        ┌──────────────────────────────────┐
+Link ──►│ [Ch1][Ch2][Ch3][Ch1][Ch2][Ch3]... │──► Demux
+        └──────────────────────────────────┘</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 3 – DATA LINK LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch3" id="ch3">
+  <div class="chapter-header">
+    <div class="ch-num">3</div>
+    <div>
+      <div class="ch-title">Data Link Layer (DLL)</div>
+      <div class="ch-subtitle">Framing, Error Control, Flow Control, ARQ Protocols</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 3.1 Introduction -->
+    <div class="topic">
+      <div class="topic-title">3.1 Data Link Layer – Introduction</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        The Data Link Layer (Layer 2) is responsible for node-to-node delivery of data. It provides a well-defined service interface to the network layer, handles transmission errors, and regulates data flow.
+      </div>
+      <p>DLL is divided into two sub-layers:</p>
+      <ul>
+        <li><strong>LLC (Logical Link Control):</strong> Responsible for flow control and error control at DLL.</li>
+        <li><strong>MAC (Media Access Control):</strong> Responsible for access methods and framing data to send to the physical layer.</li>
+      </ul>
+      <p>Key responsibilities of DLL:</p>
+      <ul>
+        <li>Providing a well-defined service interface to the network layer</li>
+        <li>Dealing with transmission errors</li>
+        <li>Regulating flow of data (slow receivers not overwhelmed by fast senders)</li>
+        <li>Physical addressing and channel access</li>
+      </ul>
+    </div>
+
+    <!-- 3.2 Framing -->
+    <div class="topic">
+      <div class="topic-title">3.2 Framing <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Framing is the process of dividing a stream of bits from the network layer into manageable data units called <em>frames</em>. It provides a way for a sender to transmit a set of bits that are meaningful to the receiver.
+      </div>
+      <p>Why framing? A single large frame means a single-bit error requires retransmission of the whole message. Smaller frames mean only that frame is retransmitted.</p>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Types of Framing</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type</th><th>Description</th><th>Problem</th><th>Solution</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fixed-Size Framing</strong></td><td>Frame size is fixed; the size itself acts as a delimiter. No need to define boundaries.</td><td>Internal fragmentation if data < frame size</td><td>Padding</td></tr>
+              <tr><td><strong>Variable-Size Framing</strong></td><td>Frame size varies; boundaries must be explicitly defined.</td><td>End delimiter (ED) may appear in data</td><td>Byte Stuffing / Bit Stuffing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Byte Stuffing (Character Stuffing)</div>
+        <p>In variable-size framing, a special <strong>flag byte</strong> marks the start/end of a frame. If the same flag byte pattern appears in the data, an <strong>Escape Character (ESC / \O)</strong> is inserted before it ("stuffed").</p>
+        <ul>
+          <li>The receiver: when it encounters ESC, it removes it and treats the next character as data, not a flag.</li>
+          <li>Works with byte-oriented protocols (e.g., ASCII data).</li>
+        </ul>
+        <div class="diagram">Original data:   [FLAG] [DATA] [FLAG] [DATA] [FLAG]
+                                              ↑ Problem: flag inside data!
+
+After Stuffing:  [FLAG] [DATA] [ESC][FLAG] [DATA] [FLAG]
+                                      ↑ ESC inserted before embedded flag</div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Bit Stuffing</div>
+        <p>Used in bit-oriented protocols. A specific bit pattern (e.g., <code>01111110</code>) acts as the flag. To prevent this pattern from appearing in data, after every 5 consecutive 1s in the data, a <strong>0 bit is stuffed</strong> (inserted).</p>
+        <ul>
+          <li>Receiver: removes every 0 that follows five consecutive 1s.</li>
+        </ul>
+        <div class="diagram">Flag pattern:    01111110
+Data before:     011111101 (contains the flag!)
+After stuffing:  0111110_101  (0 stuffed after 5 ones)
+                          ↑</div>
+      </div>
+    </div>
+
+    <!-- 3.3 Error Control -->
+    <div class="topic">
+      <div class="topic-title">3.3 Error Control</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Error control in DLL is based on <em>Automatic Repeat Request (ARQ)</em> — the retransmission of data when errors are detected.
+      </div>
+      <ul>
+        <li><strong>Error Detection:</strong> Identifying errors that occur due to noise during transmission. Methods: CRC (Cyclic Redundancy Check), LRC (Longitudinal Redundancy Check), Hamming Code.</li>
+        <li><strong>Error Correction:</strong> Fixing or solving the detected errors (using Hamming Code for forward error correction).</li>
+      </ul>
+    </div>
+
+    <!-- 3.4 Flow Control -->
+    <div class="topic">
+      <div class="topic-title">3.4 Flow Control Protocols <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Flow control refers to a set of procedures used to restrict the amount of data a sender can send before waiting for an acknowledgment, so that a slow receiver is not overwhelmed.
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Stop-and-Wait Protocol</div>
+        <p>The sender sends one frame, then stops and waits for an ACK (Acknowledgment) from the receiver before sending the next frame.</p>
+        <div class="diagram">Sender                    Receiver
+  │── Frame 1 ──────────────►│
+  │◄─────────────── ACK 1 ───│
+  │── Frame 2 ──────────────►│
+  │◄─────────────── ACK 2 ───│</div>
+        <div class="pros-cons">
+          <div class="pros"><h5>Advantages</h5><ul><li>Simple and easy to implement</li><li>Each frame is checked and acknowledged – very accurate</li></ul></div>
+          <div class="cons"><h5>Disadvantages</h5><ul><li>Very slow – only one frame at a time</li><li>Wastes resources (channel idle during wait)</li><li>Point-to-point only</li></ul></div>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Sliding Window Protocol</div>
+        <p>The sender can transmit multiple frames before receiving an ACK. Both sender and receiver agree on a <strong>window size</strong> (number of frames allowed in transit). This improves network throughput significantly.</p>
+        <div class="diagram">Window Size = 4
+Sender can send frames 1,2,3,4 before needing ACK for frame 1.
+
+[1][2][3][4] → → → → Receiver ACKs → Sender slides window forward</div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">ARQ Protocols (Flow + Error Control)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Protocol</th><th>Working</th><th>Key Feature</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Stop-and-Wait ARQ</strong></td><td>Send one frame, wait for ACK. If no ACK within timeout, retransmit.</td><td>Simplest but slowest</td></tr>
+              <tr><td><strong>Go-Back-N ARQ</strong></td><td>Send multiple frames (window size N). If frame i is damaged/lost, retransmit frame i AND all subsequent frames.</td><td>Receiver discards all frames after error. Window size ≤ 2ⁿ−1</td></tr>
+              <tr><td><strong>Selective Repeat ARQ</strong></td><td>Send multiple frames. If frame i is damaged/lost, retransmit ONLY frame i. Receiver buffers out-of-order frames.</td><td>Most efficient. Receiver buffers all correctly received frames.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram">Go-Back-N (window=4, frame 3 lost):
+Sender:   [1][2][3][4][5]  → [3][4][5][6]  (retransmit from 3)
+Receiver: ACK1, ACK2, NAK3 → accepts 3,4,5,6
+
+Selective Repeat (window=4, frame 3 lost):
+Sender:   [1][2][3][4][5]  → [3] only retransmitted
+Receiver: ACK1, ACK2, buf4, buf5, NAK3 → accepts [3] fills gap</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 4 – MEDIUM ACCESS CONTROL LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch4" id="ch4">
+  <div class="chapter-header">
+    <div class="ch-num">4</div>
+    <div>
+      <div class="ch-title">Medium Access Control (MAC) Layer</div>
+      <div class="ch-subtitle">MAC Address, Random Access, Controlled Access, Channelization</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 4.1 MAC Introduction -->
+    <div class="topic">
+      <div class="topic-title">4.1 MAC Layer – Introduction & IEEE 802 Standards</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        Media Access Control (MAC) refers to the methods and protocols used to control access to a shared communication medium. It is a sublayer of the Data Link Layer in the OSI model.
+      </div>
+      <p>MAC protocols determine how devices on a network access and share bandwidth, coordinate transmissions to prevent collisions, and ensure reliable and efficient data transfer.</p>
+      <p><strong>IEEE Project 802</strong> was started to set standards for intercommunication among equipment from different manufacturers. It specifies functions of the Physical and DLL for major LAN protocols — it does <em>not</em> replace OSI or TCP/IP.</p>
+    </div>
+
+    <!-- 4.2 MAC Address -->
+    <div class="topic">
+      <div class="topic-title">4.2 MAC Address</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        A MAC (Media Access Control) address is a unique identifier allotted to a network interface controller (NIC). It is used as a network address for data transmission within a network segment (Ethernet, Wi-Fi, Bluetooth).
+      </div>
+      <ul>
+        <li>MAC address is <strong>hardwired (burned)</strong> into the NIC at manufacturing time.</li>
+        <li>It is a <strong>48-bit (6-byte)</strong> address, written in hexadecimal: e.g., <code>00:1A:2B:3C:4D:5E</code></li>
+        <li>Used for communication within the same network (local delivery), unlike IP addresses which are for inter-network delivery.</li>
+      </ul>
+    </div>
+
+    <!-- 4.3 Channel Allocation & Multiple Access -->
+    <div class="topic">
+      <div class="topic-title">4.3 Multiple Access Protocols</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        When multiple stations share a channel simultaneously and there is no dedicated path, Multiple Access Protocols are needed to reduce collision and crosstalk.
+      </div>
+      <p>Three categories of multiple access protocols:</p>
+      <div class="diagram">Multiple Access Protocols
+         ┌──────────┬──────────────┬────────────────┐
+    Random Access  Controlled Access   Channelization
+         │               │                │
+    ALOHA           Reservation      FDMA
+    CSMA            Polling          TDMA
+    CSMA/CD         Token Passing    CDMA
+    CSMA/CA</div>
+    </div>
+
+    <!-- 4.4 ALOHA -->
+    <div class="topic">
+      <div class="topic-title">4.4 Random Access – ALOHA</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        ALOHA ("Hello") is a random access protocol designed for wireless LAN. Any station can transmit data whenever it has data ready to send, without checking the channel.
+      </div>
+      <p><strong>ALOHA Rules:</strong></p>
+      <ul>
+        <li>Any station can transmit to the channel at any time</li>
+        <li>No carrier sensing required</li>
+        <li>Collision causes frame loss; frame must be retransmitted after a <strong>random backoff time</strong></li>
+        <li>ACK is expected; if not received, retransmit</li>
+      </ul>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Pure ALOHA vs Slotted ALOHA</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Property</th><th>Pure ALOHA</th><th>Slotted ALOHA</th></tr></thead>
+            <tbody>
+              <tr><td>When to transmit</td><td>Any time (completely random)</td><td>Only at the beginning of a time slot</td></tr>
+              <tr><td>Time slots</td><td>No time slots</td><td>Channel divided into fixed time slots</td></tr>
+              <tr><td>Collision probability</td><td>Higher (can overlap at any moment)</td><td>Lower (collisions only at slot boundaries)</td></tr>
+              <tr><td>Max efficiency</td><td>18.4% (≈ 1/2e)</td><td>36.8% (≈ 1/e)</td></tr>
+              <tr><td>Complexity</td><td>Simple</td><td>Requires synchronization</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram">Pure ALOHA: Frames can be sent at any time → high chance of partial overlap
+┌──────────────────────────────────────────────┐
+│  [──F1──]   [─F2─]  [─────F3─────]          │
+│         [────F4────]       [─F5─]            │ ← collisions!
+└──────────────────────────────────────────────┘
+
+Slotted ALOHA: Frames can only start at slot boundaries
+│   slot  │   slot  │   slot  │   slot  │
+│ [──F1──]│ [──F2──]│collision│ [──F3──]│ ← less collision</div>
+      </div>
+    </div>
+
+    <!-- 4.5 CSMA -->
+    <div class="topic">
+      <div class="topic-title">4.5 Random Access – CSMA, CSMA/CD, CSMA/CA</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        CSMA (Carrier Sense Multiple Access) is a media access protocol where a station checks (senses) whether the channel is idle or busy <em>before</em> transmitting. Motto: <strong>"Sense before transmit" / "Listen before talk"</strong>.
+      </div>
+      <p>CSMA reduces but cannot eliminate collisions (propagation delay means a station may not yet detect that another has started transmitting).</p>
+
+      <div class="subtopic">
+        <div class="subtopic-title">CSMA Variants</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variant</th><th>If Channel Idle</th><th>If Channel Busy</th><th>Collision Risk</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1-Persistent</strong></td><td>Send immediately (p=1)</td><td>Wait and keep sensing; send as soon as idle</td><td>High (multiple waiting stations burst at once)</td></tr>
+              <tr><td><strong>Non-Persistent</strong></td><td>Send immediately</td><td>Wait a <em>random</em> amount of time, then sense again</td><td>Lower (random wait avoids simultaneous burst)</td></tr>
+              <tr><td><strong>P-Persistent</strong></td><td>Send with probability p; wait with probability (1-p)</td><td>Wait for next slot, then apply p-persistence</td><td>Moderate (used in Wi-Fi, packet radio)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">CSMA/CD (Collision Detection) – Used in Wired Ethernet IEEE 802.3</div>
+        <p>In CSMA/CD, the station continues to <strong>monitor the channel even after it starts sending</strong>. If a collision is detected:</p>
+        <ul>
+          <li>All stations sense the collision</li>
+          <li>The transmitting station aborts immediately</li>
+          <li>Station waits a <strong>random backoff time</strong>, then retransmits</li>
+        </ul>
+        <div class="tip-box">
+          <strong>Ethernet Frame (IEEE 802.3) fields:</strong> Preamble | SFD | Destination Address | Source Address | Length | Data & Padding | CRC<br>
+          Min frame size: <strong>64 bytes</strong> | Max frame size: <strong>1518 bytes</strong>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">CSMA/CA (Collision Avoidance) – Used in Wireless IEEE 802.11</div>
+        <p>Collision <em>detection</em> is not possible wirelessly (cannot hear own transmission). CSMA/CA tries to <em>avoid</em> collisions before they happen using:</p>
+        <ul>
+          <li><strong>IFS (Interframe Space):</strong> Even if channel is idle, station waits for an IFS period before transmitting. Distant stations may have already started.</li>
+          <li><strong>Contention Window / Backoff:</strong> Station picks a random backoff slot and counts down. If channel becomes busy, countdown pauses.</li>
+          <li><strong>ACK:</strong> Receiver sends ACK to confirm receipt. No ACK → retransmit.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">CSMA/CD vs CSMA/CA</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>CSMA/CD</th><th>CSMA/CA</th></tr></thead>
+            <tbody>
+              <tr><td>Full Form</td><td>Collision Detection</td><td>Collision Avoidance</td></tr>
+              <tr><td>Used in</td><td>Wired LAN (Ethernet – IEEE 802.3)</td><td>Wireless LAN (Wi-Fi – IEEE 802.11)</td></tr>
+              <tr><td>Mechanism</td><td>Detects collision during transmission, aborts, retransmits</td><td>Tries to avoid collision before transmitting using IFS and backoff</td></tr>
+              <tr><td>ACK</td><td>Not needed (collision detection is direct)</td><td>Required to confirm receipt</td></tr>
+              <tr><td>Efficiency</td><td>High in low-traffic networks</td><td>Lower due to overhead of avoidance mechanisms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.6 Controlled Access -->
+    <div class="topic">
+      <div class="topic-title">4.6 Controlled Access Protocols</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>How It Works</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Reservation</strong></td><td>Station makes a reservation for a time slot before transmitting. Guarantees no collision.</td></tr>
+            <tr><td><strong>Polling</strong></td><td>A primary (master) station polls each secondary station in turn, asking if it has data to send. No collision but overhead due to polling messages.</td></tr>
+            <tr><td><strong>Token Passing</strong></td><td>A special frame (token) is passed around the ring. Only the station holding the token can transmit. Token is released after transmission. Used in Token Ring networks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4.7 Channelization -->
+    <div class="topic">
+      <div class="topic-title">4.7 Channelization Protocols</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Full Name</th><th>Divides by</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FDMA</strong></td><td>Frequency Division Multiple Access</td><td>Frequency</td><td>Each user gets a unique frequency band. Used in traditional cellular, FM radio.</td></tr>
+            <tr><td><strong>TDMA</strong></td><td>Time Division Multiple Access</td><td>Time</td><td>Users share the same frequency, each gets a time slot. Used in GSM.</td></tr>
+            <tr><td><strong>CDMA</strong></td><td>Code Division Multiple Access</td><td>Code</td><td>All users transmit simultaneously on same frequency using unique codes. Used in 3G.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 5 – NETWORK LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch5" id="ch5">
+  <div class="chapter-header">
+    <div class="ch-num">5</div>
+    <div>
+      <div class="ch-title">Network Layer</div>
+      <div class="ch-subtitle">IP Addressing, Routing, Forwarding, Packet Switching, Datagram vs Virtual Circuit</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 5.1 Introduction -->
+    <div class="topic">
+      <div class="topic-title">5.1 Network Layer – Introduction</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        The Network Layer (Layer 3) is responsible for the delivery of individual packets from the source host to the destination host, potentially across multiple networks. It translates logical addresses into physical addresses and manages switching, routing, and congestion control.
+      </div>
+      <p>Key functions:</p>
+      <ul>
+        <li><strong>Routing:</strong> Finding and setting up routing tables — determining the path from source to destination.</li>
+        <li><strong>Forwarding:</strong> Moving a packet from a router's input link to the appropriate output link.</li>
+        <li><strong>Logical (IP) Addressing:</strong> Every host has a unique IP address for global identification.</li>
+        <li><strong>Fragmentation:</strong> Breaking datagrams into smaller pieces to fit different network MTUs.</li>
+      </ul>
+    </div>
+
+    <!-- 5.2 Packet Switching -->
+    <div class="topic">
+      <div class="topic-title">5.2 Packet Switching – Datagram vs Virtual Circuit <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Packet Switching</strong>
+        Data is transmitted in small packets (typically &lt;1500 bytes). Longer messages are split into a series of packets. Each packet contains user data + control info (routing address).
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Store-and-Forward</div>
+        <p>Each router stores the packet until it fully arrives and verifies its checksum, then forwards it to the next router. This continues until the packet reaches its destination.</p>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Datagram vs Virtual Circuit</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>Datagram</th><th>Virtual Circuit</th></tr></thead>
+            <tbody>
+              <tr><td>Route</td><td>Each packet is routed independently; may take different paths</td><td>A pre-planned route is established before packets are sent</td></tr>
+              <tr><td>Identifier in packet</td><td>Full destination address</td><td>Virtual circuit identifier (VC ID) instead of address</td></tr>
+              <tr><td>Order of arrival</td><td>Packets may arrive out of order</td><td>Packets arrive in order</td></tr>
+              <tr><td>Packet loss</td><td>Packets may be lost</td><td>Less likely (circuit is maintained)</td></tr>
+              <tr><td>Setup phase</td><td>No call setup needed</td><td>Call request and call accept needed (handshake)</td></tr>
+              <tr><td>Flexibility</td><td>High – routing avoids congested areas</td><td>Low – fixed path</td></tr>
+              <tr><td>Reliability</td><td>Less reliable</td><td>More reliable in terms of ordering</td></tr>
+              <tr><td>Node failure</td><td>Route around failed node</td><td>Loss of node breaks all circuits through it</td></tr>
+              <tr><td>Example</td><td>Internet (IP)</td><td>ATM, X.25, Frame Relay</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.3 IP Addressing -->
+    <div class="topic">
+      <div class="topic-title">5.3 IP Addressing (IPv4) <span class="pyq-badge">★ PYQ</span></div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        An IP (Internet Protocol) address is a unique logical address assigned to every device on an internet. IPv4 uses a <strong>32-bit</strong> address, written in dotted-decimal notation (e.g., 192.168.1.1). Address space = 2³² ≈ 4.29 billion addresses.
+      </div>
+
+      <p><strong>Dotted-Decimal Notation:</strong> Each 32-bit address is divided into 4 octets (8 bits each), converted to decimal, separated by dots.</p>
+
+      <div class="tip-box">
+        <strong>Rules for Dotted-Decimal Notation:</strong><br>
+        1. No leading zeroes (e.g., 05 is invalid)<br>
+        2. Exactly 4 numbers separated by dots<br>
+        3. Each number must be ≤ 255<br>
+        4. No mixing of binary and decimal notation
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Classful IP Addressing</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Class</th><th>First Bits</th><th>Net ID Bits</th><th>Host ID Bits</th><th>Range</th><th>Default Mask</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>0</td><td>8</td><td>24</td><td>1.0.0.0 – 126.255.255.255</td><td>255.0.0.0</td><td>Large networks</td></tr>
+              <tr><td><strong>B</strong></td><td>10</td><td>16</td><td>16</td><td>128.0.0.0 – 191.255.255.255</td><td>255.255.0.0</td><td>Medium networks</td></tr>
+              <tr><td><strong>C</strong></td><td>110</td><td>24</td><td>8</td><td>192.0.0.0 – 223.255.255.255</td><td>255.255.255.0</td><td>Small networks</td></tr>
+              <tr><td><strong>D</strong></td><td>1110</td><td>N/A</td><td>N/A</td><td>224.0.0.0 – 239.255.255.255</td><td>None</td><td>Multicasting</td></tr>
+              <tr><td><strong>E</strong></td><td>1111</td><td>N/A</td><td>N/A</td><td>240.0.0.0 – 255.255.255.255</td><td>None</td><td>Research/Reserved</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram">Finding the class from first byte value:
+  0   – 127  → Class A
+  128 – 191  → Class B
+  192 – 223  → Class C
+  224 – 239  → Class D (Multicast)
+  240 – 255  → Class E (Reserved)</div>
+        <div class="info-box">
+          <strong>Examples</strong>
+          • 17.0.0.0 → Class A (first byte=17, 0–127). Net ID = 17. Range: 17.0.0.0 to 17.255.255.255<br>
+          • 132.21.0.0 → Class B (128–191). Net ID = 132.21. Range: 132.21.0.0 to 132.21.255.255<br>
+          • 220.34.76.0 → Class C (192–223). Net ID = 220.34.76. Range: 220.34.76.0 to 220.34.76.255
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.4 IP Datagram -->
+    <div class="topic">
+      <div class="topic-title">5.4 IP Datagram Format</div>
+      <div class="diagram">IP Datagram (20–65,536 bytes total)
+┌──────────┬────────────┬────────────────────┬──────────────┐
+│ Version  │  Hdr Len   │  Diff. Service     │ Total Length │
+│  (4 bit) │  (4 bit)   │   (8 bit)          │   (16 bit)   │
+├──────────┴────────────┴────────────────────┴──────────────┤
+│ Identification (16b)  │ Flags (3b) │ Frag Offset (13b)   │
+├───────────────────────┴────────────┴─────────────────────┤
+│  Time to Live (8b)    │ Protocol (8b) │ Checksum (16b)   │
+├──────────────────────────────────────────────────────────┤
+│                  Source IP Address (32 bit)               │
+├──────────────────────────────────────────────────────────┤
+│               Destination IP Address (32 bit)             │
+├──────────────────────────────────────────────────────────┤
+│         Options (variable) + Padding                      │
+├──────────────────────────────────────────────────────────┤
+│                      DATA                                  │
+└──────────────────────────────────────────────────────────┘</div>
+      <p>Key fields:</p>
+      <ul>
+        <li><strong>Version (4 bits):</strong> IP protocol version (4 for IPv4)</li>
+        <li><strong>Header Length (4 bits):</strong> Total header length (variable)</li>
+        <li><strong>Total Length (16 bits):</strong> Header + Data. Max = 65,535 bytes.</li>
+        <li><strong>TTL – Time to Live (8 bits):</strong> Controls max hops. Each router decrements by 1; if 0, packet is discarded. Prevents routing loops.</li>
+        <li><strong>Protocol (8 bits):</strong> Identifies upper-layer protocol (6=TCP, 17=UDP).</li>
+        <li><strong>Identification, Flags, Fragment Offset:</strong> Used in fragmentation/reassembly.</li>
+      </ul>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Fragmentation</div>
+        <p>Each physical network has an <strong>MTU (Maximum Transfer Unit)</strong>. If a datagram is larger than the MTU of the next network, it must be <strong>fragmented</strong> into smaller pieces. Reassembly happens only at the final destination.</p>
+      </div>
+    </div>
+
+    <!-- 5.5 Routing & Forwarding -->
+    <div class="topic">
+      <div class="topic-title">5.5 Routing vs Forwarding</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>Routing</th><th>Forwarding</th></tr></thead>
+          <tbody>
+            <tr><td>Definition</td><td>The process of finding and setting up routing tables (determining the path from source to destination)</td><td>The process of passing a packet from the input link to the appropriate output link of a router</td></tr>
+            <tr><td>Analogy</td><td>Planning a road trip (choosing which roads to take)</td><td>Passing through a single interchange</td></tr>
+            <tr><td>Done by</td><td>Routing algorithms (RIP, OSPF, BGP)</td><td>Router's forwarding table (lookup)</td></tr>
+            <tr><td>Scope</td><td>End-to-end path planning</td><td>Single hop at each router</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="subtopic">
+        <div class="subtopic-title">Direct vs Indirect Delivery</div>
+        <ul>
+          <li><strong>Direct Delivery:</strong> Sender and receiver are on the same physical network. Packet is delivered directly.</li>
+          <li><strong>Indirect Delivery:</strong> Destination is on a different network. Packet goes router-to-router using routing tables until it reaches a router connected to the destination's network.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5.6 TCP/IP Address Types -->
+    <div class="topic">
+      <div class="topic-title">5.6 Three Levels of Addresses in TCP/IP</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Address Type</th><th>Layer</th><th>Size</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Physical (MAC) Address</strong></td><td>Data Link</td><td>48 bits</td><td>Node-to-node delivery within the same LAN</td></tr>
+            <tr><td><strong>Logical (IP) Address</strong></td><td>Network</td><td>32 bits (IPv4)</td><td>Host-to-host delivery across networks (internet-wide)</td></tr>
+            <tr><td><strong>Port Address</strong></td><td>Transport</td><td>16 bits</td><td>Process-to-process delivery (identifies application)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 6 – TRANSPORT LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch6" id="ch6">
+  <div class="chapter-header">
+    <div class="ch-num">6</div>
+    <div>
+      <div class="ch-title">Transport Layer</div>
+      <div class="ch-subtitle">TCP, UDP, Ports, Connection Establishment, Flow Control</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 6.1 Introduction -->
+    <div class="topic">
+      <div class="topic-title">6.1 Transport Layer – Introduction</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        The Transport Layer (Layer 4) is responsible for <em>process-to-process delivery</em> of the entire message. A <strong>process</strong> is an application program running on a host. It ensures the whole message arrives intact and in order, overseeing error control and flow control at the source-to-destination level.
+      </div>
+      <p>Key points:</p>
+      <ul>
+        <li>Uses <strong>port numbers</strong> to identify processes</li>
+        <li>Can be <strong>connectionless</strong> (treats each segment independently) or <strong>connection-oriented</strong> (establishes a connection before delivery)</li>
+        <li>Transport layer protocols are implemented <strong>in end systems only</strong>, not in network routers</li>
+      </ul>
+    </div>
+
+    <!-- 6.2 Connectionless vs Connection-Oriented -->
+    <div class="topic">
+      <div class="topic-title">6.2 Connectionless vs Connection-Oriented Service</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Connectionless (UDP)</th><th>Connection-Oriented (TCP/SCTP)</th></tr></thead>
+          <tbody>
+            <tr><td>Connection setup</td><td>No connection establishment needed</td><td>Connection established before data transfer</td></tr>
+            <tr><td>Packet numbering</td><td>Not numbered; may arrive out of order, be delayed, or lost</td><td>Numbered; arrives in order</td></tr>
+            <tr><td>Acknowledgment</td><td>No ACK</td><td>ACK for every segment</td></tr>
+            <tr><td>Reliability</td><td>Unreliable</td><td>Reliable</td></tr>
+            <tr><td>Speed</td><td>Faster (less overhead)</td><td>Slower (more overhead)</td></tr>
+            <tr><td>Use case</td><td>Real-time apps (video streaming, DNS, VoIP)</td><td>File transfer, email, web browsing</td></tr>
+            <tr><td>Protocol example</td><td>UDP</td><td>TCP, SCTP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6.3 Ports & Sockets -->
+    <div class="topic">
+      <div class="topic-title">6.3 Ports, Sockets & Services</div>
+      <div class="def-box">
+        <strong>Socket</strong>: The combination of an IP address and a port number. It uniquely identifies a communication endpoint.<br>
+        <strong>Socket Pair (TCP)</strong>: A four-tuple — (local IP, local port, remote IP, remote port) — that uniquely defines a TCP connection.
+      </div>
+      <div class="subtopic">
+        <div class="subtopic-title">Port Number Ranges</div>
+        <ul>
+          <li><strong>Well-Known Ports (0–1023):</strong> Assigned to common services (e.g., HTTP=80, FTP=21, DNS=53)</li>
+          <li><strong>Registered Ports (1024–49151):</strong> For user applications registered with IANA</li>
+          <li><strong>Dynamic/Private Ports (49152–65535):</strong> Used temporarily for client-side connections</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6.4 Transport Layer Services -->
+    <div class="topic">
+      <div class="topic-title">6.4 Transport Layer Services</div>
+      <ul>
+        <li><strong>End-to-End Delivery:</strong> Transmits the entire message from source to destination.</li>
+        <li><strong>Flow Control:</strong> Prevents sender from overwhelming the receiver. Uses the <strong>Sliding Window Protocol</strong>.</li>
+        <li><strong>Error Control:</strong> Ensures data is delivered with the desired level of reliability (error detection, sequence control, loss control, duplication control).</li>
+        <li><strong>Addressing:</strong> User address specified as a station or port. Transport layer protocols need to know which upper-layer protocols are communicating.</li>
+        <li><strong>Multiplexing:</strong> Multiple processes share the transport layer simultaneously. Two types: upward multiplexing (multiple connections over one lower-layer connection) and downward multiplexing (one connection over multiple lower-layer connections).</li>
+        <li><strong>Reliable Delivery (four aspects):</strong> Error control, Sequence control, Loss control, Duplication control.</li>
+      </ul>
+    </div>
+
+    <!-- 6.5 UDP -->
+    <div class="topic">
+      <div class="topic-title">6.5 UDP – User Datagram Protocol</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        UDP is a connectionless, unreliable transport protocol. It provides process-to-process communication with minimal overhead. If a process wants to send a small message and doesn't care much about reliability, UDP is preferred.
+      </div>
+      <p><strong>UDP Header (8 bytes):</strong></p>
+      <div class="diagram">┌─────────────────┬──────────────────┐
+│  Source Port    │ Destination Port │  (16 bits each)
+├─────────────────┼──────────────────┤
+│     Length      │    Checksum      │  (16 bits each)
+└─────────────────┴──────────────────┘</div>
+      <ul>
+        <li><strong>Source/Destination Port (16 bits):</strong> Identify the endpoints within source and destination machines.</li>
+        <li><strong>Length (16 bits):</strong> Includes 8-byte header + data. Minimum = 8 bytes.</li>
+        <li><strong>Checksum (16 bits):</strong> Error checking (optional in IPv4).</li>
+      </ul>
+      <p><strong>Applications of UDP:</strong> DNS, VoIP, video streaming, online gaming, DHCP, TFTP.</p>
+    </div>
+
+    <!-- 6.6 TCP -->
+    <div class="topic">
+      <div class="topic-title">6.6 TCP – Transmission Control Protocol</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        TCP is a connection-oriented, reliable transport protocol. It creates a virtual connection between source and destination, adding reliability and flow/error control on top of IP services.
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">TCP Header (20 bytes fixed + options)</div>
+        <div class="diagram">┌──────────────────┬─────────────────────┐
+│  Source Port     │  Destination Port   │ (16 bits each)
+├──────────────────┴─────────────────────┤
+│            Sequence Number              │ (32 bits)
+├─────────────────────────────────────────┤
+│          Acknowledgment Number          │ (32 bits)
+├──────┬──────────┬───────────────────────┤
+│HLEN  │ Reserved │ Control flags (6b)    │
+├──────┴──────────┴──────┬────────────────┤
+│    Window Size          │   Checksum     │
+├─────────────────────────┴────────────────┤
+│  Urgent Pointer (if URG=1)               │
+└──────────────────────────────────────────┘</div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">TCP Control Flags</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Flag</th><th>Name</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>URG</strong></td><td>Urgent</td><td>Urgent data within segment; prioritize processing</td></tr>
+              <tr><td><strong>ACK</strong></td><td>Acknowledgment</td><td>Acknowledgment number field is valid</td></tr>
+              <tr><td><strong>PSH</strong></td><td>Push</td><td>Forward data to application immediately without buffering</td></tr>
+              <tr><td><strong>RST</strong></td><td>Reset</td><td>Abruptly reset the connection (host crash or invalid segment)</td></tr>
+              <tr><td><strong>SYN</strong></td><td>Synchronize</td><td>Synchronize sequence numbers during connection establishment</td></tr>
+              <tr><td><strong>FIN</strong></td><td>Finish</td><td>Terminate the connection</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Three-Way Handshake – Connection Establishment</div>
+        <div class="diagram">Host 1 (Client)              Host 2 (Server)
+     │                               │
+     │──── SYN (seq=x) ─────────────►│  Step 1: Client sends SYN
+     │                               │
+     │◄─── SYN+ACK (seq=y, ack=x+1)──│  Step 2: Server sends SYN+ACK
+     │                               │
+     │──── ACK (seq=x+1, ack=y+1) ──►│  Step 3: Client sends ACK
+     │                               │
+     │         CONNECTION ESTABLISHED │</div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">Connection Release (Four-Way)</div>
+        <div class="diagram">Client                           Server
+  │── FIN ──────────────────────────►│  Step 1: Client sends FIN
+  │◄─────────────────── FIN+ACK ─────│  Step 2: Server sends FIN+ACK
+  │──── ACK ────────────────────────►│  Step 3: Client sends final ACK
+  │          CONNECTION CLOSED        │</div>
+      </div>
+
+      <div class="subtopic">
+        <div class="subtopic-title">TCP vs UDP Comparison</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>TCP</th><th>UDP</th></tr></thead>
+            <tbody>
+              <tr><td>Connection</td><td>Connection-oriented</td><td>Connectionless</td></tr>
+              <tr><td>Reliability</td><td>Reliable (guaranteed delivery)</td><td>Unreliable</td></tr>
+              <tr><td>Order</td><td>In-order delivery</td><td>No order guarantee</td></tr>
+              <tr><td>Flow control</td><td>Yes (sliding window)</td><td>No</td></tr>
+              <tr><td>Error control</td><td>Yes (retransmission)</td><td>Checksum only</td></tr>
+              <tr><td>Header size</td><td>20 bytes (min)</td><td>8 bytes</td></tr>
+              <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+              <tr><td>Applications</td><td>HTTP, FTP, SMTP, Email</td><td>DNS, VoIP, streaming, DHCP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHAPTER 7 – APPLICATION LAYER
+════════════════════════════════════════════════════════════════ -->
+<section class="chapter ch7" id="ch7">
+  <div class="chapter-header">
+    <div class="ch-num">7</div>
+    <div>
+      <div class="ch-title">Application Layer</div>
+      <div class="ch-subtitle">Protocols: HTTP, FTP, SMTP, DNS, DHCP, Telnet, SNMP</div>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 7.1 Introduction -->
+    <div class="topic">
+      <div class="topic-title">7.1 Application Layer – Introduction</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        The Application Layer (Layer 7 in OSI) is the topmost layer. It provides services directly to user applications and serves as a window for users and application processes to access network services.
+      </div>
+      <p>Key functions:</p>
+      <ul>
+        <li>Provides e-mail, file transfer, directory services, and other network resources</li>
+        <li>Allows users to log on to remote hosts and access global information</li>
+        <li>Provides protocols that allow software to send and receive information</li>
+        <li>Data is presented in visual form that users can understand (not binary)</li>
+        <li>Interacts with the Operating System to preserve data properly</li>
+        <li>Receives and processes data from the Presentation Layer</li>
+      </ul>
+    </div>
+
+    <!-- 7.2 Application Layer Protocols -->
+    <div class="topic">
+      <div class="topic-title">7.2 Application Layer Protocols</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Full Name</th><th>Port</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HTTP</strong></td><td>HyperText Transfer Protocol</td><td>80</td><td>Foundation of World Wide Web. Used to transfer web pages (HTML) between web server and browser. Stateless protocol. HTTPS uses port 443 (encrypted with SSL/TLS).</td></tr>
+            <tr><td><strong>FTP</strong></td><td>File Transfer Protocol</td><td>20 (data), 21 (control)</td><td>Transfers files between a client and server. Promotes file sharing. Uses two connections: control connection (commands) and data connection (actual file transfer).</td></tr>
+            <tr><td><strong>SMTP</strong></td><td>Simple Mail Transfer Protocol</td><td>25, 587</td><td>Used to transfer electronic mail from one user to another. End users use SMTP to send emails. Works with POP3/IMAP for receiving.</td></tr>
+            <tr><td><strong>DNS</strong></td><td>Domain Name System</td><td>53</td><td>Translates human-readable domain names to IP addresses. Example: www.google.com → 142.250.182.46. Without DNS, users would need to remember IP addresses.</td></tr>
+            <tr><td><strong>DHCP</strong></td><td>Dynamic Host Configuration Protocol</td><td>67 (server), 68 (client)</td><td>Automatically assigns IP addresses to hosts. When a host connects, DHCP server provides: IP address, subnet mask, default gateway, DNS server address.</td></tr>
+            <tr><td><strong>TELNET</strong></td><td>Telecommunications Network</td><td>23</td><td>Allows remote login to a server over a network. Telnet clients can access resources of Telnet server. Not secure (data sent in plaintext); SSH (port 22) is the secure alternative.</td></tr>
+            <tr><td><strong>POP3</strong></td><td>Post Office Protocol v3</td><td>110</td><td>Retrieves email from server to client. Downloads and deletes from server. Simple but emails accessible from only one device.</td></tr>
+            <tr><td><strong>IMAP</strong></td><td>Internet Message Access Protocol</td><td>143</td><td>Access email stored on server. Emails remain on server — accessible from multiple devices. More flexible than POP3.</td></tr>
+            <tr><td><strong>SNMP</strong></td><td>Simple Network Management Protocol</td><td>161, 162</td><td>Used for managing and monitoring network devices (routers, switches, servers). Collects and organizes network management information.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 7.3 DNS in Detail -->
+    <div class="topic">
+      <div class="topic-title">7.3 DNS – Domain Name System (Detail)</div>
+      <div class="def-box">
+        <strong>Definition</strong>
+        DNS is a distributed database system that maps domain names to IP addresses. It operates as a hierarchy of servers — root servers → TLD servers → authoritative servers.
+      </div>
+      <div class="diagram">DNS Resolution Process:
+User types: www.example.com
+
+1. Browser checks local cache
+2. Query sent to Recursive Resolver (ISP's DNS)
+3. Resolver queries Root DNS Server → returns TLD server (.com)
+4. Resolver queries .com TLD Server → returns authoritative server
+5. Resolver queries Authoritative Server → returns IP of www.example.com
+6. IP returned to browser → browser connects to web server</div>
+      <p><strong>DNS Name Space Hierarchy:</strong></p>
+      <div class="diagram">        . (Root)
+        │
+   ┌────┼─────┐
+  .com .org  .edu  .in ...  (Top-Level Domains – TLD)
+   │
+google.com, amazon.com ...  (Second Level)
+   │
+www.google.com              (Subdomain)</div>
+    </div>
+
+    <!-- 7.4 HTTP -->
+    <div class="topic">
+      <div class="topic-title">7.4 HTTP – HyperText Transfer Protocol</div>
+      <p>HTTP is a <strong>stateless request-response</strong> protocol. The client sends a request; the server sends back a response. Each request is independent (no memory of past requests).</p>
+      <div class="subtopic">
+        <div class="subtopic-title">HTTP Request Methods</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td>Retrieve a resource from the server</td></tr>
+              <tr><td>POST</td><td>Send data to the server (form submission)</td></tr>
+              <tr><td>PUT</td><td>Update an existing resource</td></tr>
+              <tr><td>DELETE</td><td>Delete a resource</td></tr>
+              <tr><td>HEAD</td><td>Get only headers (no body)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="subtopic">
+        <div class="subtopic-title">HTTP vs HTTPS</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>HTTP</th><th>HTTPS</th></tr></thead>
+            <tbody>
+              <tr><td>Port</td><td>80</td><td>443</td></tr>
+              <tr><td>Security</td><td>No encryption (plaintext)</td><td>Encrypted using SSL/TLS</td></tr>
+              <tr><td>Data integrity</td><td>Not guaranteed</td><td>Guaranteed</td></tr>
+              <tr><td>Use</td><td>Non-sensitive web content</td><td>Banking, login, e-commerce</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7.5 FTP -->
+    <div class="topic">
+      <div class="topic-title">7.5 FTP – File Transfer Protocol</div>
+      <p>FTP uses <strong>two separate connections</strong>:</p>
+      <ul>
+        <li><strong>Control Connection (Port 21):</strong> Carries commands and responses between client and server. Remains open for the duration of the session.</li>
+        <li><strong>Data Connection (Port 20):</strong> Carries the actual file data. Opens when a file transfer begins and closes when done.</li>
+      </ul>
+      <div class="diagram">FTP Client              FTP Server
+    │──── Control ──────────► Port 21 (commands: GET, PUT, LIST)
+    │◄──── Responses ─────────│
+    │
+    │◄──── Data ──────────── Port 20 (actual file transfer)
+    │────────────────────────►│</div>
+    </div>
+
+    <!-- 7.6 Email Protocols -->
+    <div class="topic">
+      <div class="topic-title">7.6 Email Protocols – SMTP, POP3, IMAP</div>
+      <div class="diagram">Email Sending:   [Sender's Mail Client] → SMTP → [Sender's Mail Server]
+                                                ↓ SMTP
+                                    [Recipient's Mail Server]
+Email Receiving: [Recipient's Mail Client] ← POP3/IMAP ←</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Port</th><th>Role</th><th>Key Difference</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SMTP</strong></td><td>25, 587</td><td>Send email</td><td>Push protocol – pushes mail from client to server, or server to server</td></tr>
+            <tr><td><strong>POP3</strong></td><td>110</td><td>Receive email</td><td>Downloads emails to local device and typically deletes from server</td></tr>
+            <tr><td><strong>IMAP</strong></td><td>143</td><td>Receive email</td><td>Emails stay on server; synchronized across multiple devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 7.7 Quick Reference -->
+    <div class="topic">
+      <div class="topic-title">7.7 Port Numbers Quick Reference</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th>Port(s)</th><th>Protocol</th><th>Port(s)</th></tr></thead>
+          <tbody>
+            <tr><td>FTP (data)</td><td>20</td><td>SMTP</td><td>25</td></tr>
+            <tr><td>FTP (control)</td><td>21</td><td>DNS</td><td>53</td></tr>
+            <tr><td>SSH</td><td>22</td><td>DHCP server</td><td>67</td></tr>
+            <tr><td>Telnet</td><td>23</td><td>DHCP client</td><td>68</td></tr>
+            <tr><td>HTTP</td><td>80</td><td>POP3</td><td>110</td></tr>
+            <tr><td>HTTPS</td><td>443</td><td>IMAP</td><td>143</td></tr>
+            <tr><td>SNMP</td><td>161</td><td>SMTP (alt)</td><td>587</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Computer Networks · Chapter-wise Exam Notes · Prepared from Dr. Arati Nimgaonkar's Course Materials</p>
+  <p style="margin-top:0.5rem; color:#aaa;">★ PYQ-tagged topics are high-priority for examination. Study all comparison tables and definitions.</p>
+</footer>
+
+</body>
+</html>
